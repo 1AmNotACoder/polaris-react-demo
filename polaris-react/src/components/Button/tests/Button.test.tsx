@@ -136,9 +136,20 @@ describe('<Button />', () => {
       expect(button).toContainReactComponent(Spinner);
     });
 
-    it.todo('renders a placeholder disclosure icon');
+    it('renders a placeholder disclosure icon', () => {
+      const button = mountWithApp(<Button loading disclosure />);
+      expect(button).toContainReactComponent(Icon, {source: 'placeholder'});
+    });
 
-    it.todo('renders a placeholder inner icon');
+    it('renders a placeholder inner icon', () => {
+      const button = mountWithApp(<Button loading icon={PlusIcon} />);
+      expect(button).toContainReactComponent(Icon, {source: 'placeholder'});
+    });
+
+    it('passes disabled to UnstyledButton when loading', () => {
+      const button = mountWithApp(<Button loading />);
+      expect(button).toContainReactComponent(UnstyledButton, {disabled: true});
+    });
   });
 
   describe('submit', () => {
@@ -389,6 +400,54 @@ describe('<Button />', () => {
         'data-primary-link': true,
       };
       expect(link).toContainReactComponent('button', selector);
+    });
+  });
+
+  describe('fullWidth', () => {
+    it('applies fullWidth className', () => {
+      const button = mountWithApp(<Button fullWidth />);
+      expect(button).toContainReactComponent(UnstyledButton, {
+        className: expect.stringContaining('fullWidth'),
+      });
+    });
+  });
+
+  describe('tone', () => {
+    it('applies toneCritical className when tone is critical', () => {
+      const button = mountWithApp(<Button tone="critical" />);
+      expect(button).toContainReactComponent(UnstyledButton, {
+        className: expect.stringContaining('toneCritical'),
+      });
+    });
+
+    it('applies toneSuccess className when tone is success', () => {
+      const button = mountWithApp(<Button tone="success" />);
+      expect(button).toContainReactComponent(UnstyledButton, {
+        className: expect.stringContaining('toneSuccess'),
+      });
+    });
+  });
+
+  describe('variant', () => {
+    it('applies variantPrimary className when variant is primary', () => {
+      const button = mountWithApp(<Button variant="primary" />);
+      expect(button).toContainReactComponent(UnstyledButton, {
+        className: expect.stringContaining('variantPrimary'),
+      });
+    });
+
+    it('applies variantSecondary className by default', () => {
+      const button = mountWithApp(<Button />);
+      expect(button).toContainReactComponent(UnstyledButton, {
+        className: expect.stringContaining('variantSecondary'),
+      });
+    });
+
+    it('applies variantPlain className when variant is plain', () => {
+      const button = mountWithApp(<Button variant="plain" />);
+      expect(button).toContainReactComponent(UnstyledButton, {
+        className: expect.stringContaining('variantPlain'),
+      });
     });
   });
 
